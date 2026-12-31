@@ -8,7 +8,7 @@ Capstone project, group G13 · CSC498–499 · formerly EAFlow
 
 ![Dashboard of the MyEA prototype](docs/prototype-dashboard.png)
 
-> **Project status: proposal and feasibility (31 December 2026).** The system has not been built yet. This repository contains the proposal, the software specification, an interactive prototype and pilot data. All numbers shown in the prototype are simulated.
+> **Project status: proposal and feasibility (1 January 2027).** The repository contains a design, a simulated prototype, pilot data and executable checks for the first staging contract. The production system has yet to be built. All numbers shown in the prototype are simulated.
 
 ## Overview
 
@@ -50,6 +50,25 @@ The LLM never writes to the master model directly. Every proposal carries its so
 
 Target architecture and migration planning (Phase 2) and governance (Phase 3) are future work.
 
+## First integration
+
+Start with one registration manual and one system registry. A prepares a proposal, B checks IDs and relationships, and C presents the evidence and captures a decision. The [architecture](docs/architecture.md) explains the handoff and how the approved revision is published. The [evaluation protocol](docs/evaluation.md) defines the comparisons and separates pilot checks from the independent study.
+
+Use the [synthetic Thai example](contracts/example.json) with the [ChangeSet schema](contracts/changeset.schema.json). Both sources use `R01` for different things. Preserve the two identities and trace the proposed Access relationship to its sources. The example is a draft for review.
+
+### Run the checks
+
+In a Python 3.14 virtual environment at the repository root, run
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m ruff check .
+python -m ruff format --check .
+python -m unittest discover -s tests -v
+```
+
+[CI](.github/workflows/ci.yml) runs on pushes to `main` and PRs targeting it. PRs also check dependency changes. Ask one teammate to review a PR before merging. The tests cover the staging contract, the initial XML fixture, Canada ranking counts and two controlled graph tasks. They do not run the prototype or certify an Exchange format.
+
 ## Proposed technology
 
 | Layer | Starting choice |
@@ -65,6 +84,8 @@ These choices may change after the pilot. The reasons are in the [project plan](
 ## Prototype
 
 The prototype is a single HTML file and needs no installation. Its AI responses are simulated.
+
+Use the screens as a workflow reference. The prototype can reuse relationship IDs after deletion, lose merge and lifecycle decisions on export, and highlight dependencies in both directions. Its conformance badge is simulated. See the [regression cases for implementation](docs/architecture.md#regression-cases).
 
 ```bash
 git clone https://github.com/punkharb/MyEA-Capstone.git

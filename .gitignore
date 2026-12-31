@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+
+# Keep working documents, raw evaluation inputs and local models outside Git.
+/local/
+/archimate-kit/
+**/rules/archimate4_relationships.json

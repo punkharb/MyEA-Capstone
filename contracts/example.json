@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "registration-demo",
+  "baseRevision": "rev-001",
+  "changeSetId": "draft-007",
+  "evidence": [
+    {
+      "id": "ev-1",
+      "documentId": "manual",
+      "revision": "v1",
+      "locator": "page 3",
+      "quote": "ระบบลงทะเบียน (R01) อ่านข้อมูลจากฐาน RegistrationDB บน DB01"
+    },
+    {
+      "id": "ev-2",
+      "documentId": "registry",
+      "revision": "v2",
+      "locator": "row 8",
+      "quote": "R01 | RegistrationDB | DB01"
+    }
+  ],
+  "elements": [
+    {
+      "id": "app-1",
+      "type": "ApplicationComponent",
+      "domain": "Application",
+      "name": "ระบบลงทะเบียน",
+      "sourceLocalId": "R01",
+      "evidenceIds": ["ev-1"]
+    },
+    {
+      "id": "data-1",
+      "type": "DataObject",
+      "domain": "Application",
+      "name": "RegistrationDB",
+      "sourceLocalId": "R01",
+      "evidenceIds": ["ev-2"]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel-1",
+      "type": "Access",
+      "source": "app-1",
+      "target": "data-1",
+      "evidenceIds": ["ev-1", "ev-2"]
+    }
+  ]
+}

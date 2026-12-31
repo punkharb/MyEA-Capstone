@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MyEA Phase 1 staging ChangeSet v1.0",
+  "description": "A draft of additions for human review against a specific model revision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "projectId", "baseRevision", "changeSetId", "elements", "relationships", "evidence"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "projectId": { "$ref": "#/$defs/id" },
+    "baseRevision": { "$ref": "#/$defs/id" },
+    "changeSetId": { "$ref": "#/$defs/id" },
+    "elements": { "type": "array", "items": { "$ref": "#/$defs/element" } },
+    "relationships": { "type": "array", "items": { "$ref": "#/$defs/relationship" } },
+    "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } }
+  },
+  "anyOf": [
+    { "properties": { "elements": { "minItems": 1 } } },
+    { "properties": { "relationships": { "minItems": 1 } } }
+  ],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+    "text": { "type": "string", "pattern": "\\S" },
+    "evidenceIds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/id" }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "documentId", "revision", "locator", "quote"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "documentId": { "$ref": "#/$defs/id" },
+        "revision": { "$ref": "#/$defs/id" },
+        "locator": { "$ref": "#/$defs/text" },
+        "quote": { "$ref": "#/$defs/text" }
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "domain", "type", "name", "evidenceIds"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "domain": {
+          "enum": ["Motivation", "Strategy", "Common", "Business", "Application", "Technology", "Implementation & Migration"]
+        },
+        "type": { "$ref": "#/$defs/text" },
+        "name": { "$ref": "#/$defs/text" },
+        "sourceLocalId": { "$ref": "#/$defs/text" },
+        "evidenceIds": { "$ref": "#/$defs/evidenceIds" }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "source", "target", "evidenceIds"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "$ref": "#/$defs/text" },
+        "source": { "$ref": "#/$defs/id" },
+        "target": { "$ref": "#/$defs/id" },
+        "evidenceIds": { "$ref": "#/$defs/evidenceIds" }
+      }
+    }
+  }
+}

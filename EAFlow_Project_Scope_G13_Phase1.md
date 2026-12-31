@@ -1,6 +1,6 @@
 # MyEA — CSC498 project scope
 
-**Group G13 • Team of 3 • Version revised to follow the reference documents • 31 December 2026**
+**Group G13 • Team of 3 • Phase 1 proposal • 1 January 2027**
 
 **Thai title** ระบบช่วยสร้างแบบจำลองสถาปัตยกรรมองค์กรปัจจุบันด้วยปัญญาประดิษฐ์ตามมาตรฐาน TOGAF 10 และ ArchiMate 4
 
@@ -39,13 +39,15 @@ Screens and workflows must follow Parts 6–7 of the specification. This include
 
 ### Scope of analysis and future work
 
+**First integration milestone.** Use a registration manual and a registry to demonstrate evidence intake, a staged proposal, a human decision, a versioned As-Is model and a checked export. Follow the [architecture and data contract](docs/architecture.md) and [evaluation protocol](docs/evaluation.md). This milestone exercises a subset of the six modules. The full Phase 1 acceptance criteria below still apply.
+
 Phase 1 checks for missing data, capability and maturity levels that do not yet meet the criteria, and impact paths in the current model.
 
 In line with Section 9.2, Phase 2 (To-Be, the comparison of As-Is with To-Be, and the migration plan) and Phase 3 (implementation governance and change tracking) are kept as future work outside the acceptance criteria.
 
 ## 3. Computer science work that the team develops and evaluates itself
 
-1. **Matching data across documents.** Select pairs that are likely to match. Combine scores for name, meaning, type and neighbors in the graph. Set uncertain items aside for an expert to decide. Run an experiment to compare this method with matching by name only.
+1. **Matching data across documents.** Select pairs that are likely to match. Combine scores for name, meaning, type and neighbors in the graph. Set uncertain items aside for an expert to decide. Compare text and vector retrieval with and without approved one-hop graph context at comparable coverage. Include name-only matching and direct graph lookup as baselines where applicable.
 2. **Checking graph consistency.** Turn rules into conditions that can be checked repeatedly. Separate errors against the standard from the project's own completeness rules. Report the incorrect items, the related paths and the evidence needed to correct them.
 3. **Traceability.** Link each AI proposal to a document page or data row. Have the reviewer confirm it, or ask back when the evidence is not sufficient. Check impact paths in the approved graph.
 
