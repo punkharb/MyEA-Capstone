@@ -1,63 +1,63 @@
-﻿# MyEA G13 | ชุดเฉลยและสถานะมาตรฐาน
+﻿# MyEA G13 | Answer key set and status of the standards
 
-31 ธันวาคม 2569 • ใช้สำหรับวางแผนก่อนพัฒนา • ยังไม่มีผลทดสอบ Local AI
+31 December 2026 • For planning before development • No Local AI test results yet
 
-## สิ่งที่พร้อมใช้
+## What is ready to use
 
-ชุดข้อมูลนี้ใช้ทดสอบตรรกะจับคู่และไล่ผลกระทบแบบควบคุมตัวแปร โครงสร้างระบบมาจากไฟล์สาธารณะ ส่วนชื่อสมมติ การจับคู่ตัวเลือก และเหตุการณ์เปลี่ยนแปลงสร้างขึ้นสำหรับการทดลอง ไม่มีการอ้างว่าเป็นเหตุขัดข้องที่เกิดขึ้นจริงหรือเป็นเฉลยจากองค์กร
+This dataset is used to test matching and impact-tracing logic with controlled variables. The system structures come from public files. The fictional names, the pairing of candidates and the change events were created for the experiment. There is no claim that these are incidents that really happened or an answer key from an organization.
 
-| งาน | ไฟล์ใน Input และ Keys ชื่อเดียวกัน | ขนาดและวิธีวัด |
+| Task | File with the same name in Input and Keys | Size and how to measure |
 |---|---|---|
-| แยกชื่อกำกวม | ambiguous.csv | 60 ข้อ ตอบ same 24, different 24, ask 12 วัด macro-F1 ทั้งสามกลุ่ม พร้อมจำนวนรวมผิดและการถามกลับ |
-| วิเคราะห์ผลกระทบ | changes.csv | 12 กรณี กรณีละหนึ่งผู้ให้บริการเปลี่ยน ตรวจชุดผลกระทบตรง อ้อม และเส้นทาง รวม 31 เส้นทางตัวอย่าง มี 2 กรณีที่ไม่พบผู้พึ่งพาในกราฟ |
-| ตรวจการค้นด้วยรหัสหรือชื่อ | pairs.csv | 60 ข้อเสริม ตรวจการจับคู่แบบตรงตัวและข้อความบางส่วน ห้ามใช้ค่า accuracy จากชุดนี้อ้างผล AI เพราะเครื่องหมายดอกจันชี้กลุ่ม ask |
-| ตรวจงานรอบก่อน | Keys/pilot_21.csv | เคสทะเบียนจำลอง 15 ข้อ และคำตอบอ้างอิงจากเอกสาร 6 ข้อ ตรวจต้นทางซ้ำโดย AI แล้ว ยังไม่มีผู้เชี่ยวชาญลงนาม |
+| Resolve ambiguous names | ambiguous.csv | 60 questions. Expected answers: same 24, different 24, ask 12. Measure macro-F1 over all three classes, together with the number of false merges and the number of times the system asks back. |
+| Impact analysis | changes.csv | 12 cases. One provider changes in each case. Check the set of direct impacts, the set of indirect impacts, and the paths. There are 31 example paths in total. In 2 cases no dependent is found in the graph. |
+| Check lookup by ID or name | pairs.csv | 60 extra questions. They check exact matching and partial text matching. Do not use the accuracy on this set to make claims about AI results, because the asterisk reveals the ask class. |
+| Check work from the previous round | Keys/pilot_21.csv | 15 questions from the simulated registration case and 6 reference answers from documents. The sources have been rechecked by AI. No expert has signed off yet. |
 
-**วิธีใช้** แยก Keys ออกจากพื้นที่ค้นของโมเดลเสมอ ไม่ป้อน ZIP ทั้งก้อน ห้ามฝังเฉลยลง vector index ใช้ Input/registry.csv กับ Input/edges.csv เป็นข้อมูลกลาง เลือกไฟล์โจทย์ทีละงาน และใช้ id จับคู่ผลหลังประมวลผลจบ ชุดทะเบียนสมมติใช้ TH_input.md และ TH_key.json ส่วน VOA ใช้ VOA_input.csv และเฉลยใน pilot_21.csv สำหรับ สรอ. ดูหน้าต้นฉบับที่อ้างด้านล่าง
+**How to use** Always keep Keys out of the model's search space. Do not feed in the whole ZIP. Do not embed the answer keys in the vector index. Use Input/registry.csv and Input/edges.csv as the shared data. Select the question file for one task at a time, and use id to match the results after processing has finished. The fictional registration set uses TH_input.md and TH_key.json. VOA uses VOA_input.csv and the answer key in pilot_21.csv. For the Electronic Government Agency (EGA), see the original page cited below.
 
-### วิธีอ่านโจทย์ชื่อซ้ำ
+### How to read the duplicate name questions
 
-แต่ละแถวเป็นสถานการณ์อิสระ มีชื่อแสดงผลเดียวกันสำหรับตัวเลือก A และ B สองตัวในโครงการเดียวกัน คำถามคือรายการที่พบเป็น A หรือไม่ เมื่อทราบความสัมพันธ์กับ neighbor ตามแถวที่กำหนด
+Each row is an independent situation. The two candidates A and B have the same display name in the same project. The question is whether the item found is A, given its relationship with the neighbor stated in the row.
 
-- uses หมายถึงตัวที่กำลังตามหาเป็น consumer และ neighbor เป็น provider ส่วน used_by กลับทิศกัน
-- ถ้ามีเพียง A ที่ตรง ตอบ same หากมีเพียง B ตอบ different หากทั้งคู่ตรง ให้ตอบ ask และระบุข้อมูลที่ขอเพิ่ม เช่น รหัสบริการ ชื่อโครงการ หรือแหล่งอ้างอิงอื่น ไม่ต้องเดา
-- ตัวอย่าง VX2 มี worker และ db ระบบที่ตามหาถูก result ใช้ ในกราฟ V มี result → db จึงเป็น B คำตอบคือ different
-- ตรวจแล้ว 60 ข้อไม่ซ้ำกันเมื่อสลับ A/B และตรงกับความสัมพันธ์ในกราฟทุกข้อ กรณี G มี 21 ข้อ V มี 19 ข้อ S มี 20 ข้อ
-- เนื่องจากเฉลยสร้างจากกราฟ ให้เทียบกับการค้นเส้นเชื่อมด้วยกฎโดยตรงเสมอ กฎนี้ได้ครบตามนิยาม การชนะวิธีรับข้อความที่มองไม่เห็นกราฟไม่ได้ยืนยันว่า LLM มีความสามารถเหนือกฎ หากประเมินการสกัด ให้ทุกวิธีเห็นหลักฐานดิบเดียวกันและเก็บกราฟเฉลยแยกต่างหาก
+- uses means that the item being identified is the consumer and the neighbor is the provider. used_by is the opposite direction.
+- If only A matches, answer same. If only B matches, answer different. If both match, answer ask and state what extra information is needed, such as a service ID, a project name or another reference source. Do not guess.
+- Example: VX2 has the candidates worker and db. The system being identified is used by result. Graph V has result → db, so the system is B and the answer is different.
+- All 60 questions have been checked. None are duplicates when A/B are swapped, and all of them match the relationships in the graph. Case G has 21 questions, V has 19 and S has 20.
+- Because the answer key was generated from the graph, always compare against a direct rule-based lookup of the connections. By definition, this rule gets every answer right. Beating a text-input method that cannot see the graph does not confirm that an LLM is more capable than the rule. If extraction is being evaluated, let every method see the same raw evidence and keep the answer-key graph separate.
 
-### วิธีตรวจผลกระทบ
+### How to check impacts
 
-อ่านเส้น consumer → provider ย้อนจาก provider ที่เปลี่ยน ระยะสั้นสุด 1 เส้นคือกลุ่มตรง ระยะตั้งแต่ 2 เส้นคือกลุ่มอ้อม ไม่นับต้นทางซ้ำ ถ้ามีทั้งทางตรงและอ้อมให้จัดเป็นตรง เก็บเส้นทางที่ตรวจได้หนึ่งเส้นต่อรายการ ยอมรับเส้นทางถูกต้องอื่นด้วย NONE หมายถึงไม่พบในขอบเขตข้อมูล ไม่ได้ยืนยันว่าปลอดผลกระทบจริง รายงานกรณีว่างแยกเมื่อไม่มีตัวหาร
+Read the consumer → provider edges backwards from the provider that changes. A shortest distance of 1 edge is the direct group. A shortest distance of 2 or more edges is the indirect group. Do not count the starting point again. If both a direct and an indirect path exist, classify the item as direct. Keep one checkable path per item, and also accept other correct paths. NONE means that nothing was found within the scope of the data. It does not confirm that there is really no impact. Report empty cases separately when there is no denominator.
 
-| โครงการ | ต้นทางและกฎสร้างกราฟ |
+| Project | Source and rule for building the graph |
 |---|---|
-| G | [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo/blob/main/release/kubernetes-manifests.yaml) ใช้ปลายทางที่ระบุในตัวแปรสภาพแวดล้อมและมีบริการทั้งสองฝั่งในไฟล์ รวมเส้นซ้ำของ loadgenerator ไม่รวม shoppingassistantservice ที่ไม่พบ deployment ในชุดนี้ ได้ 16 เส้น |
-| V | [Voting App](https://github.com/dockersamples/example-voting-app/blob/main/docker-compose.yml) นับ depends_on รวมโปรไฟล์ seed ได้ 5 เส้น |
-| S | [Apache Superset](https://github.com/apache/superset/blob/master/docker-compose-non-dev.yml) นับ depends_on รวมโปรไฟล์ websocket ได้ 6 เส้น |
+| G | [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo/blob/main/release/kubernetes-manifests.yaml) Uses the targets named in environment variables where the services on both sides are in the file. Duplicate loadgenerator edges are merged. shoppingassistantservice is excluded because no deployment for it is found in this set. This gives 16 edges. |
+| V | [Voting App](https://github.com/dockersamples/example-voting-app/blob/main/docker-compose.yml) Counts depends_on, including the seed profile. This gives 5 edges. |
+| S | [Apache Superset](https://github.com/apache/superset/blob/master/docker-compose-non-dev.yml) Counts depends_on, including the websocket profile. This gives 6 edges. |
 
-รวม 25 บริการใน 3 โครงการ 27 เส้น แยกรหัสโครงการเสมอ แม้ชื่อ db หรือ redis ตรงกัน ความสัมพันธ์ของ Compose เป็นข้อกำหนดในการเริ่มบริการ ไม่ใช่หลักฐานการเรียกขณะทำงาน ห้ามรวมผลต่างประเภทเป็นตัวเลขเดียวโดยไม่แยกรายโครงการ ไฟล์ Sources.csv ระบุ blob SHA เพื่อเช็กเวอร์ชัน เลขบรรทัดเริ่มที่ 1 คอลัมน์ reference เป็นตัวระบุที่ได้จากชื่อ image, ตัวแปรปลายทาง, ชื่อ container, พอร์ต หรือ path ที่พบจริงในแต่ละโครงการ
+In total there are 25 services in 3 projects and 27 edges. Always keep the project IDs separate, even when names such as db or redis are the same. Compose relationships are requirements for starting services, not evidence of calls at run time. Do not combine results of different types into one number without a breakdown by project. The file Sources.csv gives the blob SHA for checking versions. Line numbers start at 1. The reference columns are identifiers taken from the image names, target variables, container names, ports or paths actually found in each project.
 
-### เฉลยนำร่องและผู้ตรวจ
+### Pilot answer key and reviewers
 
-- [สรอ. ตาราง 22](https://www.dga.or.th/wp-content/uploads/2015/08/file_4bd4ed97187349d235ecd5178e0e41c8.pdf#page=60) แก้เลขหน้าอ้างอิงเป็นหน้าเอกสาร 59 หน้า PDF 60 ชื่อเดิมแต่เปลี่ยนระบบจัดซื้อ รวมหน้าที่ Contact Center และ Problem Tracking และเชื่อม Change Management กับ PC-S10
-- [VOA หน้า 14–16](https://www.govinfo.gov/content/pkg/GOVPUB-B-PURL-LPS108175/pdf/GOVPUB-B-PURL-LPS108175.pdf#page=14) ตรวจเฉพาะเจตนาของแผน HR การเงินและเงินเดือน ไม่อนุมานว่าทำสำเร็จ
-- เคสทะเบียน 7 งาน 8 ข้อกำหนด ตรวจทุก 5,040 ลำดับ มี 6 ลำดับที่ผ่าน คือ A B ตามด้วย C D E เรียงได้ทุกแบบ แล้ว F G เมื่อเพิ่ม F ต้องมาก่อน A จะเกิดวงจร
-- ใช้ Forms/reviewer.csv ให้สองคนติดป้ายเองก่อนดูเฉลย บันทึกความเห็นต่างและเหตุผล แล้วให้ผู้เชี่ยวชาญตรวจ Phase 2 ตัวเลขข้างต้นยังไม่ใช่การประเมินอิสระ ห้ามอ้างเป็นชุดทดสอบสุดท้ายหากใช้ปรับวิธีแล้ว แบ่งตามโครงการ ไม่สุ่มแยกแถวที่ใช้กราฟเดียวกัน ห้ามใช้ pairs และ ambiguous เป็นคนละชุด train/test เมื่ออ้างถึงระบบเดียวกัน
+- [EGA Table 22](https://www.dga.or.th/wp-content/uploads/2015/08/file_4bd4ed97187349d235ecd5178e0e41c8.pdf#page=60) The page reference has been corrected to document page 59, PDF page 60. The procurement system is replaced but keeps the same name, the functions of Contact Center and Problem Tracking are combined, and Change Management is linked to PC-S10.
+- [VOA pages 14–16](https://www.govinfo.gov/content/pkg/GOVPUB-B-PURL-LPS108175/pdf/GOVPUB-B-PURL-LPS108175.pdf#page=14) Check only the intent of the HR, finance and payroll plans. Do not infer that they were completed.
+- The registration case has 7 tasks and 8 constraints. All 5,040 orders were checked and 6 orders pass: A B, followed by C D E in any order, then F G. Adding the rule that F must come before A creates a cycle.
+- Use Forms/reviewer.csv to have two people label the items themselves before seeing the answer key. Record the disagreements and the reasons, then have an expert review Phase 2. The numbers above are not yet an independent evaluation. Do not claim this as the final test set if it has already been used to tune the method. Split by project. Do not randomly split rows that use the same graph. Do not use pairs and ambiguous as separate train/test sets when they refer to the same systems.
 
-## สถานะ ArchiMate และ TOGAF
+## Status of ArchiMate and TOGAF
 
-ดู [บันทึกตรวจเอกสารอ้างอิง 22 ธ.ค.](https://github.com/punkharb/MyEA-Capstone/blob/main/MyEA_Advisor_Reference_Update_G13.md) เพิ่มกรณีทดสอบรหัสท้องถิ่นซ้ำข้ามเอกสารโดยใช้ข้อมูลที่ทีมสร้างใหม่เอง รายงานตัวอย่างและ Checklist ไม่ถือเป็นเฉลยอิสระหรือผลทดสอบของ MyEA ชุดควบคุมเดิม 153 ข้อไม่เปลี่ยนจำนวน.
+See the [reference review note, 22 Dec](https://github.com/punkharb/MyEA-Capstone/blob/main/MyEA_Advisor_Reference_Update_G13.md). Add test cases for local IDs that repeat across documents, using data newly created by the team itself. The sample reports and the Checklist do not count as an independent answer key or as MyEA test results. The original controlled set stays at 153 items.
 
-| รายการ | สิ่งที่ยืนยันได้ | สิ่งที่ยังไม่ได้ |
+| Item | What can be confirmed | What is still missing |
 |---|---|---|
-| [ArchiMate 4 ฉบับสมาชิก C260](https://publications.opengroup.org/c260) และ [ช่องทางผู้ไม่ใช่สมาชิก I260](https://publications.opengroup.org/i260) | พบหน้าทางการ มีเงื่อนไขที่ต้องอ่านและการลงชื่อเข้าใช้เพื่อรับไฟล์ | ได้รับเอกสารอ้างอิงจากอาจารย์แล้ว แต่ยังไม่ยืนยันเงื่อนไขสิทธิ์สำหรับทีมและ AI |
-| XML Exchange | [ตัวอย่าง schema ของ Archi](https://github.com/archimatetool/archi/tree/master/org.opengroup.archimate.xmlexchange/xsd) ระบุ Exchange 3.1 แยกรุ่นภาษากับรุ่นไฟล์ออกจากกัน | ยังไม่พบ XSD ทางการที่ยืนยันว่ารองรับภาษา 4 ครบ การเปิดไฟล์กลับในหน้าต่างโปรแกรม Archi (GUI) ผ่านแล้วกับไฟล์ตัวอย่างหนึ่งไฟล์แบบ Exchange 3.x ([ผลทดสอบ 30 ธ.ค.](https://github.com/punkharb/MyEA-Capstone/blob/main/MyEA_Evaluation_Toolkit_Update_G13.md)) ยังไม่ได้ทดสอบกับไฟล์จากระบบ MyEA การเปลี่ยนนามสกุลไม่ใช่การรับรอง |
-| [TOGAF 10 I220](https://publications.opengroup.org/i220) | มีทางประเมิน 90 วันและ Academic License ตามเงื่อนไขของผู้ให้สิทธิ์ | ได้รับเอกสาร TOGAF 10 จากอาจารย์แล้ว ยังไม่ยืนยันสิทธิ์ของทีม |
-| [TOGAF 10 Template Deliverables I094](https://publications.opengroup.org/more-categories/templates/i094) | หน้าทางการระบุ Word ใน ZIP และ Login to Download | ได้รับชุดแม่แบบจากอาจารย์แล้ว ไม่เผยแพร่ชุดแม่แบบใน repository และยังต้องตรวจสิทธิ์ AI |
+| [ArchiMate 4 member edition C260](https://publications.opengroup.org/c260) and [non-member route I260](https://publications.opengroup.org/i260) | The official pages were found. There are terms that must be read and a sign-in is needed to get the files. | The reference documents have been received from the advisor, but the terms of the usage rights for the team and for AI are not yet confirmed. |
+| XML Exchange | [Archi's schema example](https://github.com/archimatetool/archi/tree/master/org.opengroup.archimate.xmlexchange/xsd) states Exchange 3.1. Keep the language version and the file version separate. | No official XSD confirmed to fully support language version 4 has been found yet. Opening a file again in the Archi program window (GUI) has passed with one sample file in Exchange 3.x format ([test result, 30 Dec](https://github.com/punkharb/MyEA-Capstone/blob/main/MyEA_Evaluation_Toolkit_Update_G13.md)). It has not been tested with files from the MyEA system. Changing the file extension is not certification. |
+| [TOGAF 10 I220](https://publications.opengroup.org/i220) | There is a 90-day evaluation route and an Academic License, under the licensor's terms. | The TOGAF 10 documents have been received from the advisor. The team's usage rights are not yet confirmed. |
+| [TOGAF 10 Template Deliverables I094](https://publications.opengroup.org/more-categories/templates/i094) | The official page lists Word files in a ZIP and shows Login to Download. | The template set has been received from the advisor. It is not published in the repository, and the rights for AI use still have to be checked. |
 
-**ข้อจำกัดสำหรับ Local AI** อ่านเงื่อนไขจริงของรุ่นสิทธิ์ก่อนใช้ โดยเฉพาะ C260, I260 และ I094 ที่มีข้อจำกัดเกี่ยวกับ Generative AI การเก็บไฟล์ไว้ในเครื่องไม่ได้ยกเลิกข้อจำกัด อย่านำเอกสารเหล่านี้ใส่ prompt, RAG, embedding pipeline ของ LLM หรือชุดฝึก เว้นแต่มีสิทธิ์อนุญาตชัดเจน แยกคลังเอกสารอ้างอิงสำหรับคนออกจากคลังข้อมูลของระบบ
+**Restrictions for Local AI** Read the actual terms of the license version before use, especially C260, I260 and I094, which have restrictions on Generative AI. Keeping the files on a local machine does not remove the restrictions. Do not put these documents into a prompt, RAG, an LLM embedding pipeline or a training set unless there is clear permission. Keep the reference library for people separate from the system's data store.
 
-**สิ่งที่ทีมใช้ได้ทันที** Forms/index.csv ระบุ F01–F14 ตามชื่อผลส่งมอบจาก sw_spec.md §3.1 และ F15–F16 สำหรับ Roadmap กับ Migration Plan แบบฟอร์ม CSV เปล่าทั้งหมดออกแบบใหม่สำหรับเก็บข้อมูลโครงการ ไม่ใช่ไฟล์ Word จาก The Open Group และยังไม่ได้รับการตรวจความสอดคล้องอย่างเป็นทางการ Forms/exchange_checks.csv มี 10 ข้อรอทดสอบ ไม่ได้ทำเครื่องหมายผ่านล่วงหน้า
+**What the team can use right away** Forms/index.csv lists F01–F14 by the deliverable names in sw_spec.md §3.1, and F15–F16 for the Roadmap and the Migration Plan. All the blank CSV forms were newly designed for collecting project data. They are not Word files from The Open Group and have not had an official conformance check. Forms/exchange_checks.csv has 10 items waiting to be tested. None are marked as passed in advance.
 
-**Confirm the exchange target.** ก่อนตรวจรับให้บันทึกภาษา รุ่นรูปแบบไฟล์ ที่มาของ XSD เครื่องมือปลายทาง และผลต่างก่อน/หลังนำกลับ หากยังไม่ได้เกณฑ์รุ่น 4 ให้แยกผลทดลอง 3.x ออก และขอความเห็นชอบก่อนแก้เกณฑ์ในสเปกเดิม
+**Confirm the exchange target.** Before acceptance, record the language, the file format version, the source of the XSD, the target tool, and the differences before/after re-import. If the version 4 criteria are not available yet, keep the 3.x experiment results separate, and ask for approval before changing the criteria in the original spec.
 

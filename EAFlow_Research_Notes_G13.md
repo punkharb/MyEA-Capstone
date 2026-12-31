@@ -1,27 +1,27 @@
-# EAFlow | ข้อมูลสำหรับเริ่มทดลอง
+# EAFlow | Data for starting experiments
 
-G13 · 19 ธันวาคม 2569 · บันทึกประกอบการหารือ ยังไม่มีผลทดลองและยังไม่ได้ปรับขอบเขตที่เสนอ
+G13 · 19 December 2026 · Note to support discussion. There are no experiment results yet, and the proposed scope has not been adjusted.
 
-## ข้อมูลที่หาได้และข้อจำกัด
+## Data found and its limitations
 
-| แหล่ง | ใช้ทำอะไร | ข้อจำกัด |
+| Source | What to use it for | Limitations |
 |---|---|---|
-| [EA ModelSet](https://zenodo.org/records/8192011) | มี 863 โมเดลในหลายรูปแบบ ลองเลือก XML ขนาดเล็ก กลาง ใหญ่ ตรวจจำนวนองค์ประกอบ ประเภท และปลายทางความสัมพันธ์หลังส่งออกและนำกลับ | ไฟล์ .archimate เป็นรูปแบบของ Archi แยกจาก Exchange XML ต้องตรวจรุ่น schema และสิทธิ์ของตัวอย่างที่เลือก |
-| [BIS 2026 dataset](https://zenodo.org/records/18337616) และ [บทความ](https://doi.org/10.1007/978-3-032-26363-6_2) | มีงานเรื่องการใช้ LLM สร้างโมเดล ArchiMate แล้ว ใช้เป็นจุดเริ่มต้นของการเปรียบเทียบ Phase 1 | ยังไม่ได้ตรวจไฟล์ภายในว่ามีข้อความคู่กับโมเดลหรือเฉลยการรวมชื่อซ้ำครบหรือไม่ |
-| [ArchiSurance](https://github.com/archimate-models/archisurance) | กรณีสมมติสำหรับศึกษาโครงสร้างโมเดลและความสัมพันธ์ข้ามระบบ | ใช้ซ้อมเดโมได้ การวัดผลกับองค์กรจริงยังต้องขอข้อมูลและผู้ตรวจ |
-| [Archi User Guide](https://www.archimatetool.com/downloads/archi/Archi%20User%20Guide.pdf) และ [Innovator import](https://help.innovator.de/Enterprise/en-us/Content/I4EA/ArchiMateImport.htm) | ตรวจการแลกเปลี่ยน XML ข้ามเครื่องมือ | Innovator ระบุ 3.0–3.2 จึงยังสรุปไม่ได้ว่าใช้กับ ArchiMate 4 ตามสเปกได้ ต้องยืนยันเครื่องมือ รุ่น และ XSD กับอาจารย์ |
+| [EA ModelSet](https://zenodo.org/records/8192011) | It has 863 models in several formats. Try selecting small, medium and large XML files. Check the number of elements, their types and the relationship targets after export and re-import. | .archimate files are Archi's own format, separate from Exchange XML. The schema version and usage rights of the selected samples must be checked. |
+| [BIS 2026 dataset](https://zenodo.org/records/18337616) and [paper](https://doi.org/10.1007/978-3-032-26363-6_2) | There is already work on using LLMs to generate ArchiMate models. Use it as the starting point for the Phase 1 comparison. | The files inside have not been checked yet. It is not known whether they have complete text paired with the models, or a complete answer key for merging duplicate names. |
+| [ArchiSurance](https://github.com/archimate-models/archisurance) | A fictional case for studying model structure and relationships across systems. | It can be used to rehearse the demo. Measuring results with a real organization still requires requesting data and reviewers. |
+| [Archi User Guide](https://www.archimatetool.com/downloads/archi/Archi%20User%20Guide.pdf) and [Innovator import](https://help.innovator.de/Enterprise/en-us/Content/I4EA/ArchiMateImport.htm) | Check XML exchange between tools. | Innovator states 3.0–3.2, so it cannot yet be concluded that it works with ArchiMate 4 as required by the spec. The tool, version and XSD must be confirmed with the advisor. |
 
-## คำถามวิจัยที่น่าทดลอง
+## Research question worth testing
 
-การเพิ่มบริบทความสัมพันธ์ของระบบช่วยลดการรวมชื่อผิดและลดเวลาตรวจแก้ได้แค่ไหน เมื่อเอกสารหลายฉบับเรียกระบบเดียวกันคนละชื่อหรือเรียกคนละระบบด้วยชื่อคล้ายกัน?
+How much can adding context about system relationships reduce both wrong name merges and the time for review and correction, when several documents call the same system by different names or call different systems by similar names?
 
-**Compare matching methods.** ใช้เอกสารเดียวกันกับการจับคู่จากชื่อ การใช้ LLM โดยตรง และ LLM ที่ได้บริบทจากกราฟ โดยคงรุ่นโมเดลและงบเท่ากัน วัด Precision, Recall และ F1 ของคู่ที่ควรรวมก่อนคนตรวจ แล้วจับเวลาตรวจแก้จนอนุมัติ เทียบกับการทำเอง แยกกรณีพัฒนาจากกรณีทดสอบทั้งองค์กรเพื่อป้องกันชื่อซ้ำข้ามชุด
+**Compare matching methods.** Use the same documents for name-based matching, direct LLM use, and an LLM given context from the graph, with the same model version and the same budget. Before human review, measure Precision, Recall and F1 for the pairs that should be merged. Then measure the review and correction time until approval, and compare it with manual work. Separate development cases from test cases by whole organization, to prevent the same names from appearing in both sets.
 
-## กรณีนำร่องสมมติสำหรับทีม 3 คน
+## Fictional pilot case for a 3-person team
 
-1. **Prepare evidence.** ในคู่มือให้ระบบลงทะเบียนอ่านฐาน REG_DB ส่วนทะเบียนระบบเรียกฐานเดียวกันว่า RegistrationDB และมี RegistrationArchive แยกไว้เก็บประวัติ ให้ผู้ตรวจระบุคู่ที่ควรรวมและคู่ที่ห้ามรวม พร้อมหน้าหรือแถวอ้างอิง
-2. **Verify XML exchange.** เก็บโมเดลที่อนุมัติแล้ว เปิดในเครื่องมือปลายทาง ส่งออกและอ่านกลับ ตรวจรหัส ชนิด และทิศทางของความสัมพันธ์ ถ้ารหัสเปลี่ยนต้องทำตารางจับคู่ไว้ตรวจย้อนกลับ
-3. **Check migration dependencies.** ให้ผู้ตรวจระบุระบบที่กระทบก่อนเห็นคำตอบของเครื่องมือ สร้างเป้าหมายย้ายเฉพาะ REG_DB กำหนดให้คัดลอกและตรวจยอดก่อนสลับระบบ ทดสอบทั้งแผนที่ถูก แผนที่สลับก่อนตรวจ และแผนที่มีงานวนเป็นวงจร วัดการตกหล่นของระบบและการผิดลำดับแยกกัน
+1. **Prepare evidence.** In the manual, have the registration system read the database REG_DB. Have the system registry call the same database RegistrationDB, with a separate RegistrationArchive for storing history. Have the reviewer identify the pairs that should be merged and the pairs that must not be merged, with page or row references.
+2. **Verify XML exchange.** Save the approved model, open it in the target tool, export it and read it back. Check the ID, type and direction of the relationships. If the IDs change, a mapping table must be made for tracing back.
+3. **Check migration dependencies.** Have the reviewer identify the affected systems before seeing the tool's answers. Create a target that moves only REG_DB. Require the data to be copied and the totals checked before the system is switched over. Test a correct plan, a plan that switches over before checking, and a plan whose tasks form a cycle. Measure missed systems and ordering errors separately.
 
-**Prioritize one end-to-end pilot.** ทีม 3 คนมีความเสี่ยงหากรับรองทั้ง 7 โดเมนและทุกช่องทางนำเข้าก่อนทดสอบเคสแรก ควรนำเวลาและข้อผิดพลาดจากเคสนี้ไปคุยกับอาจารย์เพื่อกำหนดเกณฑ์รับงาน Phase 2 โดยเฉพาะผู้ตรวจเฉลย Gap ขอบเขตผลกระทบ และลำดับงานที่ยอมรับได้หลายแบบ
+**Prioritize one end-to-end pilot.** It is a risk for a 3-person team to commit to all 7 domains and every import channel before testing the first case. The time and errors from this case should be discussed with the advisor to set the acceptance criteria for Phase 2, especially who reviews the answer keys for Gap, the impact boundary, and task orders where several answers are acceptable.
 

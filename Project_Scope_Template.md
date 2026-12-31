@@ -1,32 +1,32 @@
 # Project Scope
 
-แบบร่างสำหรับกรอกใหม่ตามโครงเอกสารเดิมของ G13
+Draft form to fill in from scratch, based on the structure of G13's original document
 
-**กลุ่ม** ______   **ชื่อโครงงาน** ______   **เวอร์ชันและวันที่** ______
+**Group** ______   **Project title** ______   **Version and date** ______
 
-## 01 ที่มาและปัญหา
+## 01 Background and problem
 
-[ผู้ใช้หลัก เหตุการณ์จริง ผลกระทบ ข้อจำกัดของวิธีเดิม และหลักฐานอ้างอิง]
+[Main users, real situation, impact, limitations of the existing method, and supporting evidence]
 
-## 02 ขอบเขตและสิ่งที่จะส่งมอบ
+## 02 Scope and deliverables
 
-| งานของผู้ใช้ | ข้อมูลเข้า | การทำงานของระบบ | ผลลัพธ์และเกณฑ์ตรวจรับ |
+| User task | Input | System function | Output and acceptance criteria |
 |---|---|---|---|
 | | | | |
 
-## 03 การทดสอบและเกณฑ์ประเมิน
+## 03 Testing and evaluation criteria
 
-[กรณีทดสอบ วิธีเปรียบเทียบ ผู้ตรวจเฉลย ตัวชี้วัด และเกณฑ์ผ่าน]
+[Test cases, comparison method, answer key reviewers, metrics and pass criteria]
 
-## 04 สิ่งที่ไม่รวมและสถานะเดโม
+## 04 Exclusions and demo status
 
-[ข้อจำกัด สิ่งที่ทดลองแล้ว และสิ่งที่ยังต้องยืนยัน]
+[Limitations, what has been tested, and what still needs to be confirmed]
 
-## 05 สิ่งที่อาจเพิ่ม (Optional)
+## 05 Possible additions (Optional)
 
-[งานเสริมที่แยกจากเกณฑ์ส่งมอบหลัก]
+[Extra work that is separate from the main delivery criteria]
 
-## เดโมและแหล่งอ้างอิง
+## Demo and references
 
-[ลิงก์เดโม เอกสารอ้างอิง และแหล่งข้อมูล]
+[Demo link, reference documents and data sources]
 

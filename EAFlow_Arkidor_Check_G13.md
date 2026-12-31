@@ -1,24 +1,24 @@
-# MyEA G13 · ผลทดสอบการแลกเปลี่ยน XML
+# MyEA G13 · XML exchange test results
 
-20 ธันวาคม 2569 · บันทึกการทดสอบก่อนเปลี่ยนชื่อ · Phase 1 · สเปกข้อ 8 Standards Interoperability
+20 December 2026 · Test record from before the name change · Phase 1 · Specification Part 8, Standards Interoperability
 
-**ผลทดสอบ** Arkidor เปิดไฟล์จากต้นแบบไม่ได้ ขั้นเปรียบเทียบหลังส่งออกกลับจึงยังไม่ได้ทดสอบ
+**Test result.** Arkidor could not open the file from the prototype. The step that compares the model after it is exported back has therefore not been tested yet.
 
-## วิธีทำซ้ำ
+## Steps to repeat the test
 
-1. ใช้ EAFlow_Prototype_Export.xml ที่สร้างจาก generateArchimate4Xml() ด้วยข้อมูลเริ่มต้นของ eaflow-prototype.html โดยไม่ได้แก้ namespace ตรวจ SHA-256 ของต้นฉบับและสำเนาทดสอบได้ค่าเดียวกัน `32BC1B686405C75775BDB10BB66D1134ED101F9D85837DA2BD097CBE30CEF791`
-2. เปิด [Arkidor](https://app.arkidor.io/) ใน Microsoft Edge บน Windows ใช้โมเดลว่าง v3.2 เลือก File → Open แล้วเลือก XML ที่แนบ
-3. เปลี่ยนโมเดลว่างเป็น v4.0 ผ่าน Migration Assistant และลองเปิดไฟล์เดิมอีกครั้ง
+1. Use EAFlow_Prototype_Export.xml, created by generateArchimate4Xml() from the initial data in eaflow-prototype.html, without changing the namespace. The SHA-256 check gave the same value for the original and the test copy: `32BC1B686405C75775BDB10BB66D1134ED101F9D85837DA2BD097CBE30CEF791`
+2. Open [Arkidor](https://app.arkidor.io/) in Microsoft Edge on Windows. Use an empty v3.2 model, select File → Open, then select the attached XML file.
+3. Change the empty model to v4.0 through the Migration Assistant, and try to open the same file again.
 
-ทั้งสองครั้งพบข้อความเดียวกัน
+The same message appeared both times.
 
 > Could not open file: Not an ArchiMate Open Exchange file (unrecognised namespace "http://www.opengroup.org/xsd/archimate/4.0/")
 
-## ตรวจไฟล์ก่อนนำเข้า
+## File check before import
 
-ตัวอ่าน XML ทั่วไปอ่านได้ มี 18 องค์ประกอบจากข้อมูลตัวอย่างและ Plateau เพิ่มอีกหนึ่งรายการ รวม 19 รหัสไม่ซ้ำ ความสัมพันธ์ 13 เส้นอ้างถึงปลายทางที่มีอยู่ครบและมี multiplicity ทั้งสองด้าน พบ profileRef 30 จุดและ attribute 54 ค่า ยังไม่ได้ตรวจเทียบ XSD ทางการ
+A general XML parser can read the file. It has 18 elements from the sample data and one additional Plateau, which gives 19 unique identifiers. All 13 relationships refer to endpoints that exist, and they have multiplicity on both ends. The check found 30 profileRef entries and 54 attribute values. The file has not yet been checked against an official XSD.
 
-ข้อมูลต้นทาง 18 รายการมี owner, partition, criticality และ domain แต่ตัวส่งออกไม่ได้เขียนสี่ฟิลด์นี้โดยตรง ตัวอย่างต้นทางมี 6 รหัสโดเมน จึงยังใช้ยืนยันครบ 7 โดเมนไม่ได้
+The 18 source items have owner, partition, criticality and domain, but the exporter does not write these four fields directly. The source sample has 6 domain codes, so it cannot yet be used to confirm that all 7 domains are covered.
 
 ## Next checks
 
@@ -26,4 +26,4 @@
 - **Preserve metadata.** Map ownership, partition, criticality, domain and profile values explicitly. Document unsupported fields.
 - **Repeat the round trip.** Compare identifiers, names, types, domain structure, property values, relationship direction and multiplicity after reopening. A namespace replacement alone cannot demonstrate compatibility.
 
-ผลนี้จำกัดเฉพาะไฟล์และโปรแกรมที่ทดสอบ ไม่ตัดสินว่า XSD รุ่น 4 มีเผยแพร่หรือไม่
+This result applies only to the file and program that were tested. It does not determine whether a version 4 XSD has been published.
