@@ -1,0 +1,59 @@
+# MyEA · G13 agent guide
+
+**Current stage — Pre-Capstone (proposal and feasibility).** Phase 1 describes
+what the team plans to deliver. MyEA will help people model an organization's
+current enterprise architecture (the As-Is baseline).
+EAFlow is the former name. Keep existing filenames so links and evidence remain valid.
+
+## Review work at the current stage
+
+- Prioritize the proposal, feasibility evidence and design decisions in the
+  [CSC498 milestones](EAFlow_Milestones_G13_Phase1.csv). Explain how the proposed workflow
+  uses TOGAF 10 and ADM to collect evidence and ArchiMate 4 to model the baseline.
+- Separate issues that affect the proposal now from work needed before integration
+  or final acceptance. Cite the requirement and the file or test that supports each finding.
+  Treat features scheduled for later as planned work.
+  Keep findings in the review unless asked to open issues.
+- Start the [registration pilot](docs/architecture.md) with Business, Application and
+  Technology (including Physical). Keep all seven domains in Phase 1.
+  Distinguish simulated screens, fixture checks and tool trials from measured MyEA results.
+- Leave local model setup and inference to the teammate handling Local AI unless assigned
+  that task. Use [synthetic proposals](contracts/example.json) to check the handoff.
+
+## Preserve the submitted scope
+
+Use the advisor's specification and supplied references first wherever sources overlap.
+Use the submitted G13 Technical Profile (20 Dec 2026, pp. 3–4) for team commitments.
+The team keeps the signed copy outside this repository. If sources disagree, cite
+both and flag the decision for the team. Identify team proposals separately from
+advisor requirements.
+
+- Follow [Specification v2.1](sw_spec.md) §§2.2 and 9.1 for the [Phase 1 scope](EAFlow_Project_Scope_G13_Phase1.md).
+  Preserve all six modules from ADM setup and intake through AI proposals,
+  human review, validation and export. Track the five quality gates in §7.5 and the
+  requirements in §8 separately. Target design, migration planning and ongoing governance
+  remain future work under §9.2.
+- Use the advisor's TOGAF 10 deliverable templates for inputs and reports.
+  Follow the [reference guidance](MyEA_Advisor_Reference_Update_G13.md) on usage rights.
+  Check permissions before sharing reference material in Git or using it with AI.
+- Stage AI proposals with source, revision, location, quoted evidence and confidence.
+  Keep document-local IDs distinct from model IDs. Ask for clarification when a match
+  is ambiguous. Only an authorized reviewer can approve changes to the XML baseline in Git.
+  Report [Exchange 3.x trials](MyEA_Evaluation_Toolkit_Update_G13.md) separately from
+  ArchiMate 4 validation.
+
+## Check evidence and changes
+
+Use the team's proposed [evaluation protocol](docs/evaluation.md).
+
+- Compare manual review, a standalone LLM and MyEA on the same sources. Test matching
+  with and without approved one-hop neighbors at comparable coverage.
+- Measure precision, recall and F1 for elements, relationships and duplicate pairs.
+  Record false merges, clarification requests, corrections and review time.
+- Hold out entire sources. Keep answer keys out of prompts and search indexes.
+  Have an expert review the labels before using them for Phase 1 acceptance.
+
+Write repository documentation in English and preserve Thai examples. For documentation
+changes, verify links and claims against the sources. For behavior changes, start with a
+failing test at the affected interface and run the [repository checks](README.md#run-the-checks).
+Report untested behavior explicitly.
