@@ -120,6 +120,13 @@ flowchart LR
 - **Motivation & Migration:** `Driver` → `«Metric»`; `Goal` → `«Business Objective»`; `Assessment` → `«Risk»`, `«Vulnerability»`, `«Gap»`; `Principle` → `«Control Objective»`, `«Business Policy»`; `Requirement` → `«Constraint»`, `«Control Measure»`, `«Business Rule»`; `Deliverable` → `«Gap»`; `Work Package` → `«Program»`, `«Project»`; `Grouping` → `«Risk Domain»`, `«Data Store»`
 
 ### 2.5 ตัวอย่างโครงสร้าง Canonical ArchiMate 4 XML (Master File Snippet)
+> **หมายเหตุทีม (31 ธ.ค. 2569):** ตัวอย่างด้านล่างคงตามต้นฉบับเพื่ออ้างอิง ยังใช้แลกเปลี่ยนไฟล์กับเครื่องมืออื่นไม่ได้ เพราะ
+> - ไม่ได้ประกาศ `xmlns:xsi` ทำให้ XML parser อ่านไม่ผ่าน
+> - ยังไม่พบ XSD ทางการของ namespace `archimate/4.0/` และ Arkidor ปฏิเสธ namespace นี้ ([ผลตรวจ](EAFlow_Arkidor_Check_G13.md))
+> - `<profiles>`, `<profileRef>`, `sourceMultiplicity` และ `targetMultiplicity` ไม่มีใน Exchange XSD 3.1
+>
+> ไฟล์ส่งออกที่ทดสอบผ่านกับ Archi ใช้ namespace `http://www.opengroup.org/xsd/archimate/3.0/` และเก็บข้อมูลของ ArchiMate 4 ใน `<properties>` ดู [ผลทดสอบ](MyEA_Evaluation_Toolkit_Update_G13.md)
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <model xmlns="http://www.opengroup.org/xsd/archimate/4.0/"

@@ -37,4 +37,4 @@ Existing 153 controlled tasks and Canada 195 retrieval pairs remain separate. No
 
 ## Tracking
 
-Refs #1, #3, #4, #14, #16, #26, #32, #38, #39. Preserve existing task estimates and dependencies; update acceptance evidence within each task.
+Follow-up is tracked in the [milestone table](EAFlow_Milestones_G13_Phase1.csv). Preserve existing task estimates and dependencies; update acceptance evidence within each task.

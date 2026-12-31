@@ -62,7 +62,7 @@ The local evidence bundle records EA ModelSet commit `4ebe30540dc85d4a048125ef0c
 3. **Validate template coverage.** Review enabled TOGAF template fields against the advisor's references and confirm input/output/evidence mappings.
 4. **Freeze research evaluation.** Confirm dataset rights, independent ground truth, splits, scoring rules and comparative baselines before evaluating MyEA. The source-level split must separate related cases to mitigate leakage.
 
-Track the existing tasks (including #3, #4, #32, and #38) without marking them complete. The toolkit does not constitute implementation of the main MyEA system.
+Track follow-up in the [milestone table](EAFlow_Milestones_G13_Phase1.csv) without marking the planned work complete. The toolkit does not constitute implementation of the main MyEA system.
 
 ## Publication boundaries
 

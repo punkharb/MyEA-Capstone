@@ -1,6 +1,6 @@
 ﻿# MyEA G13 | ชุดเฉลยและสถานะมาตรฐาน
 
-22 ธันวาคม 2569 • ใช้สำหรับวางแผนก่อนพัฒนา • ยังไม่มีผลทดสอบ Local AI
+31 ธันวาคม 2569 • ใช้สำหรับวางแผนก่อนพัฒนา • ยังไม่มีผลทดสอบ Local AI
 
 ## สิ่งที่พร้อมใช้
 
@@ -46,12 +46,12 @@
 
 ## สถานะ ArchiMate และ TOGAF
 
-ดู [บันทึกตรวจเอกสารอ้างอิง 22 ธ.ค.](MyEA_Advisor_Reference_Update_G13.md) เพิ่มกรณีทดสอบรหัสท้องถิ่นซ้ำข้ามเอกสารโดยใช้ข้อมูลที่ทีมสร้างใหม่เอง รายงานตัวอย่างและ Checklist ไม่ถือเป็นเฉลยอิสระหรือผลทดสอบของ MyEA ชุดควบคุมเดิม 153 ข้อไม่เปลี่ยนจำนวน.
+ดู [บันทึกตรวจเอกสารอ้างอิง 22 ธ.ค.](https://github.com/punkharb/MyEA-Capstone/blob/main/MyEA_Advisor_Reference_Update_G13.md) เพิ่มกรณีทดสอบรหัสท้องถิ่นซ้ำข้ามเอกสารโดยใช้ข้อมูลที่ทีมสร้างใหม่เอง รายงานตัวอย่างและ Checklist ไม่ถือเป็นเฉลยอิสระหรือผลทดสอบของ MyEA ชุดควบคุมเดิม 153 ข้อไม่เปลี่ยนจำนวน.
 
 | รายการ | สิ่งที่ยืนยันได้ | สิ่งที่ยังไม่ได้ |
 |---|---|---|
 | [ArchiMate 4 ฉบับสมาชิก C260](https://publications.opengroup.org/c260) และ [ช่องทางผู้ไม่ใช่สมาชิก I260](https://publications.opengroup.org/i260) | พบหน้าทางการ มีเงื่อนไขที่ต้องอ่านและการลงชื่อเข้าใช้เพื่อรับไฟล์ | ได้รับเอกสารอ้างอิงจากอาจารย์แล้ว แต่ยังไม่ยืนยันเงื่อนไขสิทธิ์สำหรับทีมและ AI |
-| XML Exchange | [ตัวอย่าง schema ของ Archi](https://github.com/archimatetool/archi/tree/master/org.opengroup.archimate.xmlexchange/xsd) ระบุ Exchange 3.1 แยกรุ่นภาษากับรุ่นไฟล์ออกจากกัน | ยังไม่พบ XSD ทางการที่ยืนยันว่ารองรับภาษา 4 ครบ หรือผลเปิดไฟล์กลับด้วยเครื่องมือปลายทาง การเปลี่ยนนามสกุลไม่ใช่การรับรอง |
+| XML Exchange | [ตัวอย่าง schema ของ Archi](https://github.com/archimatetool/archi/tree/master/org.opengroup.archimate.xmlexchange/xsd) ระบุ Exchange 3.1 แยกรุ่นภาษากับรุ่นไฟล์ออกจากกัน | ยังไม่พบ XSD ทางการที่ยืนยันว่ารองรับภาษา 4 ครบ การเปิดไฟล์กลับในหน้าต่างโปรแกรม Archi (GUI) ผ่านแล้วกับไฟล์ตัวอย่างหนึ่งไฟล์แบบ Exchange 3.x ([ผลทดสอบ 30 ธ.ค.](https://github.com/punkharb/MyEA-Capstone/blob/main/MyEA_Evaluation_Toolkit_Update_G13.md)) ยังไม่ได้ทดสอบกับไฟล์จากระบบ MyEA การเปลี่ยนนามสกุลไม่ใช่การรับรอง |
 | [TOGAF 10 I220](https://publications.opengroup.org/i220) | มีทางประเมิน 90 วันและ Academic License ตามเงื่อนไขของผู้ให้สิทธิ์ | ได้รับเอกสาร TOGAF 10 จากอาจารย์แล้ว ยังไม่ยืนยันสิทธิ์ของทีม |
 | [TOGAF 10 Template Deliverables I094](https://publications.opengroup.org/more-categories/templates/i094) | หน้าทางการระบุ Word ใน ZIP และ Login to Download | ได้รับชุดแม่แบบจากอาจารย์แล้ว ไม่เผยแพร่ชุดแม่แบบใน repository และยังต้องตรวจสิทธิ์ AI |
 
