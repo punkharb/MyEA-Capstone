@@ -67,7 +67,7 @@ python -m ruff format --check .
 python -m unittest discover -s tests -v
 ```
 
-[CI](.github/workflows/ci.yml) runs on pushes to `main` and PRs targeting it. PRs also check dependency changes. Ask one teammate to review a PR before merging. The tests cover the staging contract, the initial XML fixture, Canada ranking counts and two controlled graph tasks. They do not run the prototype or certify an Exchange format.
+[CI](.github/workflows/ci.yml) runs on pushes to `main` and PRs targeting it. PRs also check dependency changes. Follow the [issue and PR rules](AGENTS.md#pull-requests-and-human-approval). All code changes require a PR, passing checks and approval of the latest changes by at least one other human teammate. The tests cover the staging contract, the initial XML fixture, Canada ranking counts and two controlled graph tasks. They do not run the prototype or certify an Exchange format.
 
 ## Proposed technology
 
